@@ -2,7 +2,7 @@
 TD誤差（Temporal Difference Error）は、強化学習において用いられる概念の一つ  
 状態価値関数や行動価値関数の更新において重要な役割を果たすもの  
 
-価値関数の形式  
+__価値関数の形式__  
 ```math
 \begin{aligned}
 TD誤差 = R+γV(s')–V(s) \\
@@ -15,6 +15,31 @@ V(s):状態sでの価値関数の見積もり \\
 ```
 
 TD誤差は、強化学習のアルゴリズムにおいて、価値関数の更新に使用されている。  
+状態や行動の価値の見積もりを改善するために役立てられている。  
 
+```python
+import numpy as np
+
+# エージェントの移動可能な状態を定義
+num_states = 5
+
+# 初期の状態価値関数をランダムに設定
+V = np.random.rand(num_states)
+
+# 割引率
+gamma = 0.9
+
+# エピソード内での遷移と報酬
+transitions = [(0, 1), (1, 2), (2, 3), (3, 4)]
+rewards = [1, 2, 3, 4]
+
+# TD誤差の計算と状態価値関数の更新
+for transition, reward in zip(transitions, rewards):
+    state, next_state = transition
+    td_error = reward + gamma * V[next_state] - V[state]
+    V[state] += 0.1 * td_error  # 学習率を0.1とする
+
+print("Updated state values:", V)
+```
 ** 応用例 **
 TD学習、Q学習、SARSAなどのアルゴリズムで利用
