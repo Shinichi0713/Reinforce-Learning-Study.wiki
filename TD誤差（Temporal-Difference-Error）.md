@@ -4,7 +4,7 @@ TD誤差（Temporal Difference Error）は、強化学習において用いら�
 
 
 ```math
-TD誤差 = R+γV(s′)–V(s) \
+TD誤差 = R+γV(s′)–V(s) \\
 R:即時報酬 \
 s は現在の状態
 ```
