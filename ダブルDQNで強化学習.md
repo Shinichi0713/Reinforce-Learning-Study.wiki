@@ -65,7 +65,9 @@ y=r+γ max_{a'} Q_{target}(s′, a)
 
 DDQNでのターゲットQ値の計算
 ```math
-a^{*} = argmax_{a'} Q_{main}(s', a')
-y = r + \gamma
+\begin{align}
+a^{*} = argmax_{a'} Q_{main}(s', a') \\
+y = r + \gamma \\
+\end{align}
 ```
 
