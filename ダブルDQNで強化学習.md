@@ -58,7 +58,14 @@ DDQNでは、「次状態で最大のQ値」を計算する際に、
 という分担をします。
 
 __DDQNでのターゲット値の計算__
-
+通常のDQNのターゲットQ値の計算
 ```math
 y=r+γ max_{a'} Q_{target}(s′, a)
 ```
+
+DDQNでのターゲットQ値の計算
+```math
+a^{*} = argmax_{a'} Q_{main}(s', a')
+y = r + \gamma
+```
+
