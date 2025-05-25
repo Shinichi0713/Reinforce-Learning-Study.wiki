@@ -147,4 +147,4 @@ RLは、ゲーム内のAIキャラクターの行動をリアルで人間らし�
 
 ![image](https://github.com/user-attachments/assets/48558ab0-5b59-4002-b017-2845f7f16611)
 
-
+[強化学習の概要について](https://ai-kenkyujo.com/programming/kyoukagakusyu/kyoukagakusyu/)
