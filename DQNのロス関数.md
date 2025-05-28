@@ -5,9 +5,9 @@
 
 最も基本的なDQNのロス関数は、**Q学習のベルマン方程式**に基づく**平均二乗誤差（MSE）**です。
 
-\[
+```math
 \text{Loss} = \mathbb{E}_{(s,a,r,s')} \left[ \left( Q(s, a) - y \right)^2 \right]
-\]
+```
 
 ここで、  
 - \( Q(s, a) \)：現在のQネットワークによる状態\(s\)・行動\(a\)の値  
@@ -22,15 +22,15 @@
 MSEは外れ値に弱いので、**Huber損失（smooth L1 loss）**を使うことも多いです。  
 PyTorchでは`torch.nn.SmoothL1Loss`で実装できます。
 
-\[
+```math
 \text{Huber}(x) = 
 \begin{cases}
 \frac{1}{2}x^2 & \text{if } |x| < \delta \\
 \delta (|x| - \frac{1}{2}\delta) & \text{otherwise}
 \end{cases}
-\]
+```
 
-ここで\( x = Q(s,a) - y \)。
+ここで $x = Q(s,a) - y$。
 
 ---
 
@@ -39,9 +39,9 @@ PyTorchでは`torch.nn.SmoothL1Loss`で実装できます。
 Double DQNではターゲット値の計算方法が異なりますが、ロス関数自体は上記と同じ形です。  
 ターゲット値が
 
-\[
+```math
 y = r + \gamma Q_{\text{target}}(s', \arg\max_{a'} Q(s', a'))
-\]
+```
 
 となります。
 
@@ -51,9 +51,9 @@ y = r + \gamma Q_{\text{target}}(s', \arg\max_{a'} Q(s', a'))
 
 1ステップだけでなく、nステップ先までの報酬を使うn-step DQNもあります。
 
-\[
+```math
 y = r_1 + \gamma r_2 + \cdots + \gamma^{n-1} r_n + \gamma^n \max_{a'} Q_{\text{target}}(s_{t+n}, a')
-\]
+```
 
 ---
 
@@ -68,9 +68,9 @@ Q値を確率分布として扱う分布型DQN（C51、QR-DQNなど）では、
 
 PERを使う場合、サンプルごとに**重要度重み（importance sampling weight）**をかけて損失を計算します。
 
-\[
+```math
 \text{Loss} = w_i \cdot (Q(s, a) - y)^2
-\]
+```
 
 ---
 
