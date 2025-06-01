@@ -15,7 +15,7 @@ Soft-Q-learningでは報酬r(s, a)に方策[エントロピー](http://d.hatena.
 このQ学習の探索力の弱さを補うためによく使われるアプローチがε-Greedy方策です。この方法は[Deepmind](http://d.hatena.ne.jp/keyword/Deepmind)の[DQN](http://d.hatena.ne.jp/keyword/DQN) (2013)でも使用されています。このアプローチはごく単純で、行動の決定時にεの確率で完全にランダムなアクションを採用し、1-ε の確率で貪欲方策でアクション決定を行うことで貪欲方策を確率的貪欲方策へ拡張し探索力を高めようというものです。
 
 ```math
-\pi(a \mid s) = \frac{e^{\beta Q(s,a)}}{\sum_{i} e^{\beta Q(s,a_i)}}
+\pi(a \mid s) = \frac{e^{\frac{1}{\beta} Q(s,a)}}{\sum_{i} e^{\frac{1}{\beta} Q(s,a_i)}}
 ```
 
 
