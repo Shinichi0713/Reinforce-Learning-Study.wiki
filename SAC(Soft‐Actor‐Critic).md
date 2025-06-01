@@ -16,6 +16,6 @@ Soft-Q-learningでは報酬r(s, a)に方策[エントロピー](http://d.hatena.
 
 ```match
 \pi(a \mid s) = \frac{e^{frac{1}{\beta}Q(s,a)}{\sum_{i}}
-
+```
 
 
