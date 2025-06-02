@@ -30,6 +30,10 @@ softmax方策が効果を発揮するのは取りうる選択肢に似たよう�
 ## 方策[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)とは
 
 [強化学習](http://d.hatena.ne.jp/keyword/%B6%AF%B2%BD%B3%D8%BD%AC)における方策の[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)とは直感的にはアクション選択におけるランダムさの尺度であると表現できます。
+たとえば[ガウス](http://d.hatena.ne.jp/keyword/%A5%AC%A5%A6%A5%B9)方策であればσの大きさで[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)の大きさが決まります。
 
+![image](https://github.com/user-attachments/assets/9d84a893-e770-4489-8e04-67f3d8f4e61f)
 
+数式で言えば、方策の[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)Hとはアクションの対数選択確率 $logπ(a|s)$
+ の期待値です。
 
