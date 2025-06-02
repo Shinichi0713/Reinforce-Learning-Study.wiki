@@ -37,7 +37,9 @@ softmax方策が効果を発揮するのは取りうる選択肢に似たよう�
 数式で言えば、方策の[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)Hとはアクションの対数選択確率 $logπ(a|s)$
  の期待値です。
 
-$$H(\pi(\cdot|s_t)) = \sum_a -\pi(a|s) \log \pi(a|s) = \mathbb{E}_{a \sim \pi} [-\log \pi(a|s)]$$
+```math
+H(\pi(\cdot|s_t)) = \sum_a -\pi(a|s) \log \pi(a|s) = \mathbb{E}_{a \sim \pi} [-\log \pi(a|s)]
+```
 
 方策[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)が大きいということは同じ状態Sを入力しても異なるアクションAが採用される可能性が高いということです。
 よってこの方策[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)項が目的関数に組み込まれることにより、Q学習における探索の問題を自然に解決することが期待できます。
@@ -51,32 +53,32 @@ $$H(\pi(\cdot|s_t)) = \sum_a -\pi(a|s) \log \pi(a|s) = \mathbb{E}_{a \sim \pi} [
 
 Soft-Q関数の目的関数は報酬とポリシーのエントロピー項を同時に最大化する形で定義される。
 
-$$
+```math
 J_{\mathrm{soft}}(\pi) = \mathbb{E}_\pi \left[ \sum_{t=0}^T \left( R(s_t, a_t) - \alpha \log \pi(a_t \mid s_t) \right) \right]
-$$
+```
 
 この目的関数を最大化するためのQを考えると、soft-Q学習におけるベルマン方程式は以下のように記載できます。
 
-$$
+```math
 Q_{\mathrm{soft}}(s_t, a_t) = R(s_t, a_t) + \mathbb{E}_\pi \left[ -\alpha \log \pi(a_{t+1} \mid s_{t+1}) + Q_{\mathrm{soft}}(s_{t+1}, a_{t+1}) \right]
-$$
+```
 
 **普通のQ学習における価値関数**  
 
 普通のQ学習における価値関数 $V$ は、次のように表されます。
 
-$$
+```math
 V(s_t) = \mathbb{E}_\pi \left[ Q(s_t, a_t) \right]
-$$
+```
 
 
 **Soft-Q学習における価値関数**  
 
 Soft-Q学習における価値関数 $V_{\mathrm{soft}}$ は、エントロピー項を含めて次のように表されます。
 
-$$
+```math
 V_{\mathrm{soft}}(s_t) = \mathbb{E}_\pi \left[ -\alpha \log \pi(a_t \mid s_t) + Q(s_t, a_t) \right]
-$$
+```
 
 このように、状態価値 $V$ にエントロピーという価値が追加されています。
 
@@ -87,10 +89,12 @@ $$
 「Soft-Q学習における即時報酬 ＝ 通常の即時報酬 ＋ 遷移先でのエントロピーボーナス」  
 と捉えると、普通のQ学習のベルマン方程式と同じ形になります。
 
-$$Q_{\mathrm{soft}}(s_t, a_t) = R_{\mathrm{soft}}(s_t, a_t) + \mathbb{E}_\pi \left[ Q_{\mathrm{soft}}(s_{t+1}, a_{t+1}) \right]$$
+```math
+Q_{\mathrm{soft}}(s_t, a_t) = R_{\mathrm{soft}}(s_t, a_t) + \mathbb{E}_\pi \left[ Q_{\mathrm{soft}}(s_{t+1}, a_{t+1}) \right]
+```
 
 ここで、
 
-$$
+```math
 R_{\mathrm{soft}}(s_t, a_t) = R(s_t, a_t) + \mathbb{E}_\pi \left[ -\alpha \log \pi(a_{t+1} \mid s_{t+1}) \right]
-$$
+```
