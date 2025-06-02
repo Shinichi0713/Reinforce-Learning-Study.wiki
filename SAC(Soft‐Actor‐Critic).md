@@ -14,8 +14,22 @@ Soft-Q-learningでは報酬r(s, a)に方策[エントロピー](http://d.hatena.
 
 このQ学習の探索力の弱さを補うためによく使われるアプローチがε-Greedy方策です。この方法は[Deepmind](http://d.hatena.ne.jp/keyword/Deepmind)の[DQN](http://d.hatena.ne.jp/keyword/DQN) (2013)でも使用されています。このアプローチはごく単純で、行動の決定時にεの確率で完全にランダムなアクションを採用し、1-ε の確率で貪欲方策でアクション決定を行うことで貪欲方策を確率的貪欲方策へ拡張し探索力を高めようというものです。
 
+Greedy方策のように推定Q値を最大化（hard-max）するアクションを採用するのではなく、推定Q値の指数分布に応じた選択確率で各アクションを採用する方策をSoftmax方策あるいはボルツマン方策[*2](https://horomary.hatenablog.com/entry/2020/12/20/115439#f-7d8fa437) と言います。
+
 ```math
 \pi(a \mid s) = \frac{e^{\frac{1}{\beta} Q(s,a)}}{\sum_{i} e^{\frac{1}{\beta} Q(s,a_i)}}
 ```
+
+softmax方策が効果を発揮するのは取りうる選択肢に似たようなQ値のアクションが並ぶ時です。たとえば状態sにおける選択肢にa1, a2があったとしてそのQ値がQ(s, a1)=100, Q(s, a2)=101 という拮抗した場合であっても貪欲方策では常にa2が選ばれてしまいます。一方でsoftmax方策の場合はa1とa2のQ値が似ていれば同じ程度の確率でa1, a2が選択されます。また、softmax方策は[微分](http://d.hatena.ne.jp/keyword/%C8%F9%CA%AC)可能な確率方策であることも重要なポイントです。
+
+## Soft-Q学習：探索 ”も” 目的とするQ学習
+ここまで紹介した探索促進テクニックはあくまで確率的ノイズの追加によって探索を促進する手法でした。
+これに対して、報酬に方策[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)項を組み込むことにより、”報酬最大化”も”探索”も目的とすることでQ学習で自然に探索を行うことを可能にする、というのがSoft-Q学習の中心的なコンセプトです。
+
+
+## 方策[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)とは
+
+[強化学習](http://d.hatena.ne.jp/keyword/%B6%AF%B2%BD%B3%D8%BD%AC)における方策の[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)とは直感的にはアクション選択におけるランダムさの尺度であると表現できます。
+
 
 
