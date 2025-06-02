@@ -49,4 +49,15 @@ $$ H(\pi(\cdot|s_t)) = \sum_a -\pi(a|s) \log \pi(a|s) = \mathbb{E}_{a \sim \pi} 
 ”方策関数の出力するアクションの確率分布がSoft-Q関数の指数分布に比例するように更新”、を実現するためには十分に表現力の高い形式で方策関数(論文ではdeep-energy based policyと呼ばれている形式)を用意し、方策関数の出力する確率分布とSoft-Q関数から得られるsoftmax方策とのKL距離を最小化するように更新していけばOKです。
 
 
+Soft-Q関数の目的関数は報酬とポリシーのエントロピー項を同時に最大化する形で定義される。
+
+$$
+J_{\mathrm{soft}}(\pi) = \mathbb{E}_\pi \left[ \sum_{t=0}^T \left( R(s_t, a_t) - \alpha \log \pi(a_t \mid s_t) \right) \right]
+$$
+
+この目的関数を最大化するためのQを考えると、soft-Q学習におけるベルマン方程式は以下のように記載できます。
+
+$$
+Q_{\mathrm{soft}}(s_t, a_t) = R(s_t, a_t) + \mathbb{E}_\pi \left[ -\alpha \log \pi(a_{t+1} \mid s_{t+1}) + Q_{\mathrm{soft}}(s_{t+1}, a_{t+1}) \right]
+$$
 
