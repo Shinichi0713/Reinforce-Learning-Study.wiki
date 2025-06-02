@@ -37,3 +37,9 @@ softmax方策が効果を発揮するのは取りうる選択肢に似たよう�
 数式で言えば、方策の[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)Hとはアクションの対数選択確率 $logπ(a|s)$
  の期待値です。
 
+$$ H(\pi(\cdot|s_t)) = \sum_a -\pi(a|s) \log \pi(a|s) = \mathbb{E}_{a \sim \pi} [-\log \pi(a|s)] $$
+
+方策[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)が大きいということは同じ状態Sを入力しても異なるアクションAが採用される可能性が高いということです。
+よってこの方策[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)項が目的関数に組み込まれることにより、Q学習における探索の問題を自然に解決することが期待できます。
+また、[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)最大化を目的関数に組み込むことは他にも転移学習が楽になるなどいろいろメリットがあります。このあたりの詳細は下記リンクによくまとまっているので参照ください。
+
