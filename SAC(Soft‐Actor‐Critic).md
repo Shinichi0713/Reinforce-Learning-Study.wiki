@@ -37,7 +37,7 @@ softmax方策が効果を発揮するのは取りうる選択肢に似たよう�
 数式で言えば、方策の[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)Hとはアクションの対数選択確率 $logπ(a|s)$
  の期待値です。
 
-$$ H(\pi(\cdot|s_t)) = \sum_a -\pi(a|s) \log \pi(a|s) = \mathbb{E}_{a \sim \pi} [-\log \pi(a|s)] $$
+$$H(\pi(\cdot|s_t)) = \sum_a -\pi(a|s) \log \pi(a|s) = \mathbb{E}_{a \sim \pi} [-\log \pi(a|s)]$$
 
 方策[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)が大きいということは同じ状態Sを入力しても異なるアクションAが採用される可能性が高いということです。
 よってこの方策[エントロピー](http://d.hatena.ne.jp/keyword/%A5%A8%A5%F3%A5%C8%A5%ED%A5%D4%A1%BC)項が目的関数に組み込まれることにより、Q学習における探索の問題を自然に解決することが期待できます。
@@ -87,9 +87,7 @@ $$
 「Soft-Q学習における即時報酬 ＝ 通常の即時報酬 ＋ 遷移先でのエントロピーボーナス」  
 と捉えると、普通のQ学習のベルマン方程式と同じ形になります。
 
-$$
-Q_{\mathrm{soft}}(s_t, a_t) = R_{\mathrm{soft}}(s_t, a_t) + \mathbb{E}_\pi \left[ Q_{\mathrm{soft}}(s_{t+1}, a_{t+1}) \right]
-$$
+$$Q_{\mathrm{soft}}(s_t, a_t) = R_{\mathrm{soft}}(s_t, a_t) + \mathbb{E}_\pi \left[ Q_{\mathrm{soft}}(s_{t+1}, a_{t+1}) \right]$$
 
 ここで、
 
