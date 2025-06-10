@@ -1,5 +1,3 @@
-Welcome to the RL-study wiki!
-
 ## 強化学習の学習フレームワークマップ
 
 ![{0B9DDAAC-EACB-46A7-BD92-58AA138DF3C8}](https://github.com/user-attachments/assets/ef1203fa-fc12-4e83-af93-d8af933cb15f)
@@ -151,3 +149,6 @@ RLは、ゲーム内のAIキャラクターの行動をリアルで人間らし�
 
 
 [OpenGym環境一覧](https://github.com/openai/gym/wiki/Leaderboard#cartpole-v0)
+
+
+https://www.msi.co.jp/solution/nuopt/docs/glossary/articles/ReinforcementLearning.html
