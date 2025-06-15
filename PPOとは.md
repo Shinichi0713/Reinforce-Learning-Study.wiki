@@ -39,8 +39,12 @@ r_t(\theta) = \frac{\pi_{\theta}(a|s)}{\hat{\pi}_{\theta_{old}}(a|s)}
 L^{CLIP} (\theta) =  E[min(r_t(\theta)\hat{A}, clip(r_t(\theta), 1 - e, 1 + e )\hat{A})] 
 ```
 
+$e$ はclip範囲を決めるハイパーパラメータです。
+clipしてない代理目的関数とclipされた代理目的関数を比較し小さい方を採用します。
+数式だと分かりづらいですが、コードだと以下です。
 
 
+https://qiita.com/pocokhc/items/1a68dc661eaa98dcacb2
 
 
 
