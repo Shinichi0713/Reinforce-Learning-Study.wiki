@@ -18,7 +18,9 @@ TPROは良いアルゴリズムでしたが以下の課題が存在していま�
 ## Clipped Surrogate Objective
 TRPOでは以下の式(代理目的関数:Surrogate Objective)を最大化しつつ、KL距離による制約をかけて更新幅を抑える手法を提案しました。
 
-$$ L(\theta) = \mathbb{E}_{\hat{\pi}(a|s)} \left[ \frac{\pi_{\theta}(a|s)}{\hat{\pi}(a|s)} \hat{A} \right] $$
+```match
+L(\theta) = \mathbb{E}_{\hat{\pi}(a|s)} \left[ \frac{\pi_{\theta}(a|s)}{\hat{\pi}(a|s)} \hat{A} \right]
+```
 
 ただ、この式をKL距離の制約の元で解こうとするととても複雑になります。（ラグランジュ乗数法で解くこと）
 
@@ -27,11 +29,15 @@ $$ L(\theta) = \mathbb{E}_{\hat{\pi}(a|s)} \left[ \frac{\pi_{\theta}(a|s)}{\hat{
 clipの方法は以下となります。
 まず、代理目的関数\(L(\theta)\)の更新前の方策\(\hat{\pi}_{\theta_{old}}(a|s)\)と更新後の方策\(\pi_{\theta}(a|s)\) の比を \(r_t(\theta)\) と置きます。
 
-$$ r_t(\theta) = \frac{\pi_{\theta}(a|s)}{\hat{\pi}_{\theta_{old}}(a|s)} $$
+```match
+r_t(\theta) = \frac{\pi_{\theta}(a|s)}{\hat{\pi}_{\theta_{old}}(a|s)}
+```
 
 そしてclip条件は以下です。
 
-$$ L^{CLIP} (\theta) =  E[min(r_t(\theta)\hat{A}, clip(r_t(\theta), 1 - e, 1 + e )\hat{A})] $$
+```match
+L^{CLIP} (\theta) =  E[min(r_t(\theta)\hat{A}, clip(r_t(\theta), 1 - e, 1 + e )\hat{A})] 
+```
 
 
 
